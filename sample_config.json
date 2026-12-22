@@ -1,0 +1,95 @@
+{
+  "market": {
+    "source": "synthetic",
+    "symbols": [
+      "AAPL",
+      "NVDA"
+    ],
+    "start": "2024-01-02T00:00:00",
+    "end": "2024-05-31T00:00:00",
+    "interval": "1d",
+    "bar_count": 100,
+    "seed": 11
+  },
+  "news": {
+    "source": "synthetic",
+    "live_limit": 25,
+    "live_topics": [],
+    "live_since": null,
+    "live_until": null,
+    "align_live_to_market_range": false,
+    "ingestion": {
+      "providers": [
+        "nasdaq_rss"
+      ],
+      "timeout_seconds": 10.0,
+      "retry": {
+        "attempts": 3,
+        "backoff_seconds": 0.75
+      },
+      "user_agent": "llm-quant-engine/news-ingestion",
+      "compact_max_chars": 420,
+      "dedupe_capacity": 4096,
+      "nasdaq_categories": [
+        "stocks"
+      ],
+      "alpha_vantage_api_key": null,
+      "alpha_vantage_topics": [],
+      "alpha_vantage_sort": "LATEST",
+      "alpha_vantage_limit": 50
+    }
+  },
+  "llm": {
+    "provider": "auto",
+    "model": null,
+    "timeout_seconds": 30,
+    "max_concurrency": 8,
+    "temperature": 0.1,
+    "reasoning_effort": "minimal"
+  },
+  "strategy": {
+    "short_window": 12,
+    "long_window": 26,
+    "signal_window": 9,
+    "sma_short_window": 20,
+    "sma_long_window": 50,
+    "tech_weight": 0.55,
+    "sentiment_weight": 0.45,
+    "entry_threshold": 0.25,
+    "exit_threshold": 0.08,
+    "order_size": 10.0,
+    "min_bars": 50,
+    "sentiment_ttl_hours": 72.0
+  },
+  "broker": {
+    "exchange": "SIMULATED",
+    "commission_bps": 2.0,
+    "slippage_bps": 1.0,
+    "minimum_commission": 1.0
+  },
+  "portfolio": {
+    "initial_cash": 100000.0
+  },
+  "event_bus": {
+    "backend": "memory",
+    "memory": {
+      "maxsize": 0
+    },
+    "redis": {
+      "url": "redis://localhost:6379/0",
+      "stream_name": "llm_quant_events",
+      "consumer_group": "llm_quant_engine",
+      "consumer_name": "backtest_worker",
+      "block_ms": 1500,
+      "maxlen": 10000,
+      "claim_stale_after_ms": 30000
+    },
+    "rabbitmq": {
+      "url": "amqp://guest:guest@localhost/",
+      "queue_name": "llm_quant_events",
+      "durable": true,
+      "prefetch_count": 32
+    }
+  },
+  "output_dir": "artifacts"
+}

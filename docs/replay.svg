@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 470" width="1080" height="470"><clipPath id="frame"><rect width="1080" height="470" rx="16"/></clipPath><g clip-path="url(#frame)"><rect width="1080" height="470" fill="#0b1d22"/>
+<text x="38" y="54" fill="#f9faf1" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" letter-spacing="-1" text-anchor="start">Quant Replay</text>
+<text x="1040" y="51" fill="#74f5c2" font-family="Consolas,monospace" font-size="20" font-weight="600" letter-spacing="1" text-anchor="end">SYNTHETIC DATA   /   100 BARS</text>
+<path d="M40 78H1040" fill="none" stroke="#f9faf1" stroke-width="1" opacity="0.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="40" y="115" fill="#f9faf1" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="500" letter-spacing="0" text-anchor="start">Price ($)</text>
+<text x="40" y="304" fill="#f9faf1" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="500" letter-spacing="0" text-anchor="start">Change in equity ($)</text>
+<path d="M110 136V411" fill="none" stroke="#f9faf1" stroke-width="1" opacity="0.14" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="110" y="443" fill="#abbdc4" font-family="Consolas,monospace" font-size="18" font-weight="400" letter-spacing="0" text-anchor="middle">Bar 1</text>
+<path d="M413 136V411" fill="none" stroke="#f9faf1" stroke-width="1" opacity="0.14" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="413" y="443" fill="#abbdc4" font-family="Consolas,monospace" font-size="18" font-weight="400" letter-spacing="0" text-anchor="middle">Bar 34</text>
+<path d="M716 136V411" fill="none" stroke="#f9faf1" stroke-width="1" opacity="0.14" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="716" y="443" fill="#abbdc4" font-family="Consolas,monospace" font-size="18" font-weight="400" letter-spacing="0" text-anchor="middle">Bar 67</text>
+<path d="M1019 136V411" fill="none" stroke="#f9faf1" stroke-width="1" opacity="0.14" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1019" y="443" fill="#abbdc4" font-family="Consolas,monospace" font-size="18" font-weight="400" letter-spacing="0" text-anchor="middle">Bar 100</text>
+<text x="91" y="147" fill="#abbdc4" font-family="Consolas,monospace" font-size="17" font-weight="400" letter-spacing="0" text-anchor="end">119.8</text>
+<path d="M110 141H1019" fill="none" stroke="#f9faf1" stroke-width="1" opacity="0.16" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="91" y="262" fill="#abbdc4" font-family="Consolas,monospace" font-size="17" font-weight="400" letter-spacing="0" text-anchor="end">99.9</text>
+<path d="M110 256H1019" fill="none" stroke="#f9faf1" stroke-width="1" opacity="0.16" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="858.0" cy="109.0" r="8" fill="#74f5c2"/>
+<text x="875" y="116" fill="#f9faf1" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="500" letter-spacing="0" text-anchor="start">Buy</text>
+<circle cx="953.0" cy="109.0" r="8" fill="#ff9b66"/>
+<text x="970" y="116" fill="#f9faf1" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="500" letter-spacing="0" text-anchor="start">Sell</text>
+<path d="M651.7 183.7V410" fill="none" stroke="#f9faf1" stroke-width="1" opacity="0.21" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M688.5 171.6V410" fill="none" stroke="#f9faf1" stroke-width="1" opacity="0.21" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M716.0 179.8V410" fill="none" stroke="#f9faf1" stroke-width="1" opacity="0.21" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M734.4 179.6V410" fill="none" stroke="#f9faf1" stroke-width="1" opacity="0.21" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M927.2 147.4V410" fill="none" stroke="#f9faf1" stroke-width="1" opacity="0.21" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M982.3 152.3V410" fill="none" stroke="#f9faf1" stroke-width="1" opacity="0.21" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M110.0,256.0 119.2,246.3 128.4,243.5 137.5,238.7 146.7,239.1 155.9,245.0 165.1,237.2 174.3,238.3 183.5,227.4 192.6,230.7 201.8,236.2 211.0,233.0 220.2,230.1 229.4,236.1 238.5,236.6 247.7,242.6 256.9,248.3 266.1,246.7 275.3,244.9 284.5,245.3 293.6,250.3 302.8,252.3 312.0,246.8 321.2,248.4 330.4,236.1 339.5,242.1 348.7,241.0 357.9,227.8 367.1,226.7 376.3,222.2 385.5,223.6 394.6,222.4 403.8,214.7 413.0,209.6 422.2,201.9 431.4,212.4 440.5,211.4 449.7,201.5 458.9,202.6 468.1,212.8 477.3,206.0 486.5,203.3 495.6,211.1 504.8,219.0 514.0,219.5 523.2,222.5 532.4,212.9 541.5,219.8 550.7,213.7 559.9,221.2 569.1,212.9 578.3,214.7 587.5,212.1 596.6,211.8 605.8,203.0 615.0,200.4 624.2,202.4 633.4,200.4 642.5,188.3 651.7,183.7 660.9,186.3 670.1,186.2 679.3,172.7 688.5,171.6 697.6,171.8 706.8,181.4 716.0,179.8 725.2,169.5 734.4,179.6 743.5,182.1 752.7,176.2 761.9,182.8 771.1,181.3 780.3,181.9 789.5,184.9 798.6,185.2 807.8,183.0 817.0,189.0 826.2,180.1 835.4,190.8 844.5,184.5 853.7,180.7 862.9,177.1 872.1,179.3 881.3,177.3 890.5,172.1 899.6,159.4 908.8,160.2 918.0,155.0 927.2,147.4 936.4,154.7 945.5,141.0 954.7,152.9 963.9,142.1 973.1,152.0 982.3,152.3 991.5,142.9 1000.6,148.3 1009.8,156.3 1019.0,158.3" fill="none" stroke="#d6ff68" stroke-width="3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="651.7" cy="183.7" r="10" fill="#0b1d22"/>
+<circle cx="651.7" cy="183.7" r="7" fill="#74f5c2"/>
+<circle cx="688.5" cy="171.6" r="10" fill="#0b1d22"/>
+<circle cx="688.5" cy="171.6" r="7" fill="#ff9b66"/>
+<circle cx="716.0" cy="179.8" r="10" fill="#0b1d22"/>
+<circle cx="716.0" cy="179.8" r="7" fill="#74f5c2"/>
+<circle cx="734.4" cy="179.6" r="10" fill="#0b1d22"/>
+<circle cx="734.4" cy="179.6" r="7" fill="#ff9b66"/>
+<circle cx="927.2" cy="147.4" r="10" fill="#0b1d22"/>
+<circle cx="927.2" cy="147.4" r="7" fill="#74f5c2"/>
+<circle cx="982.3" cy="152.3" r="10" fill="#0b1d22"/>
+<circle cx="982.3" cy="152.3" r="7" fill="#ff9b66"/>
+<text x="91" y="330" fill="#abbdc4" font-family="Consolas,monospace" font-size="17" font-weight="400" letter-spacing="0" text-anchor="end">35.5</text>
+<path d="M110 324H1019" fill="none" stroke="#f9faf1" stroke-width="1" opacity="0.16" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="91" y="416" fill="#abbdc4" font-family="Consolas,monospace" font-size="17" font-weight="400" letter-spacing="0" text-anchor="end">-5.7</text>
+<path d="M110 410H1019" fill="none" stroke="#f9faf1" stroke-width="1" opacity="0.16" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M110.0,398.1 119.2,398.1 128.4,398.1 137.5,398.1 146.7,398.1 155.9,398.1 165.1,398.1 174.3,398.1 183.5,398.1 192.6,398.1 201.8,398.1 211.0,398.1 220.2,398.1 229.4,398.1 238.5,398.1 247.7,398.1 256.9,398.1 266.1,398.1 275.3,398.1 284.5,398.1 293.6,398.1 302.8,398.1 312.0,398.1 321.2,398.1 330.4,398.1 339.5,398.1 348.7,398.1 357.9,398.1 367.1,398.1 376.3,398.1 385.5,398.1 394.6,398.1 403.8,398.1 413.0,398.1 422.2,398.1 431.4,398.1 440.5,398.1 449.7,398.1 458.9,398.1 468.1,398.1 477.3,398.1 486.5,398.1 495.6,398.1 504.8,398.1 514.0,398.1 523.2,398.1 532.4,398.1 541.5,398.1 550.7,398.1 559.9,398.1 569.1,398.1 578.3,398.1 587.5,398.1 596.6,398.1 605.8,398.1 615.0,398.1 624.2,398.1 633.4,398.1 642.5,398.1 651.7,400.5 660.9,410.0 670.1,409.5 679.3,360.7 688.5,359.2 697.6,359.2 706.8,359.2 716.0,361.5 725.2,324.0 734.4,363.1 743.5,363.1 752.7,363.1 761.9,363.1 771.1,363.1 780.3,363.1 789.5,363.1 798.6,363.1 807.8,363.1 817.0,363.1 826.2,363.1 835.4,363.1 844.5,363.1 853.7,363.1 862.9,363.1 872.1,363.1 881.3,363.1 890.5,363.1 899.6,363.1 908.8,363.1 918.0,363.1 927.2,365.4 936.4,391.7 945.5,342.3 954.7,385.1 963.9,346.1 973.1,382.1 982.3,385.3 991.5,385.3 1000.6,385.3 1009.8,385.3 1019.0,385.3" fill="none" stroke="#b7caff" stroke-width="3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+</g></svg>

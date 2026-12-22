@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM Quant Research Platform</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/app.css') }}">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Research Console</p>
+        <h1>Event-Driven Alpha Lab</h1>
+        <p class="hero-text">
+          Tune strategy weights, switch LLM providers, replay market/news timelines, and inspect
+          the resulting equity curve without leaving the browser.
+        </p>
+      </div>
+      <div class="hero-panel">
+        <div class="hero-chip">Polars</div>
+        <div class="hero-chip">Async Events</div>
+        <div class="hero-chip">LLM Sentiment</div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="control-card">
+        <div class="section-heading">
+          <p class="section-kicker">Control Deck</p>
+          <h2>Backtest Parameters</h2>
+        </div>
+
+        <form id="run-form" class="config-grid">
+          <label>
+            <span>Symbols</span>
+            <input name="symbols" value="{{ defaults.symbols }}" placeholder="AAPL,NVDA">
+          </label>
+
+          <label>
+            <span>LLM Provider</span>
+            <select name="provider">
+              <option value="rule_based">Rule Based</option>
+              <option value="auto">Auto</option>
+              <option value="openai">OpenAI</option>
+              <option value="gemini">Gemini</option>
+            </select>
+          </label>
+
+          <label>
+            <span>LLM Model</span>
+            <input name="llm_model" value="{{ defaults.llm_model }}" placeholder="Optional model override">
+          </label>
+
+          <label>
+            <span>Event Bus</span>
+            <select name="bus">
+              <option value="memory">Memory</option>
+              <option value="redis">Redis</option>
+              <option value="rabbitmq">RabbitMQ</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Market Source</span>
+            <select name="market_source">
+              <option value="synthetic">Synthetic</option>
+              <option value="yfinance">Yahoo Finance</option>
+              <option value="csv">CSV</option>
+            </select>
+          </label>
+
+          <label>
+            <span>News Source</span>
+            <select name="news_source">
+              <option value="synthetic">Synthetic</option>
+              <option value="live">Live News</option>
+              <option value="none">None</option>
+              <option value="csv">CSV</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Market CSV Path</span>
+            <input name="market_csv_path" value="{{ defaults.market_csv_path }}" placeholder="Optional path">
+          </label>
+
+          <label>
+            <span>News CSV Path</span>
+            <input name="news_csv_path" value="{{ defaults.news_csv_path }}" placeholder="Optional path">
+          </label>
+
+          <label>
+            <span>News Providers</span>
+            <input name="news_providers" value="{{ defaults.news_providers }}" placeholder="nasdaq_rss,alpha_vantage">
+          </label>
+
+          <label>
+            <span>Live Topics</span>
+            <input name="live_topics" value="{{ defaults.live_topics }}" placeholder="earnings,technology,ipo">
+          </label>
+
+          <label>
+            <span>Alpha Vantage Key</span>
+            <input name="alpha_vantage_api_key" value="{{ defaults.alpha_vantage_api_key }}" placeholder="Optional, env fallback supported">
+          </label>
+
+          <label>
+            <span>Live News Limit</span>
+            <input name="live_limit" type="number" min="1" max="200" value="{{ defaults.live_limit }}">
+          </label>
+
+          <label class="checkbox-row">
+            <span>Align Live News To Market Range</span>
+            <input name="align_live_to_market_range" type="checkbox" {% if defaults.align_live_to_market_range %}checked{% endif %}>
+          </label>
+
+          <label>
+            <span>Initial Cash</span>
+            <input name="initial_cash" type="number" step="1000" value="{{ defaults.initial_cash }}">
+          </label>
+
+          <label>
+            <span>Bar Count</span>
+            <input name="bar_count" type="number" min="20" max="1000" value="{{ defaults.bar_count }}">
+          </label>
+
+          <label>
+            <span>Tech Weight</span>
+            <input name="tech_weight" type="number" step="0.01" min="0" max="1" value="{{ defaults.tech_weight }}">
+          </label>
+
+          <label>
+            <span>Sentiment Weight</span>
+            <input name="sentiment_weight" type="number" step="0.01" min="0" max="1" value="{{ defaults.sentiment_weight }}">
+          </label>
+
+          <label>
+            <span>Entry Threshold</span>
+            <input name="entry_threshold" type="number" step="0.01" min="0" max="1" value="{{ defaults.entry_threshold }}">
+          </label>
+
+          <label>
+            <span>Exit Threshold</span>
+            <input name="exit_threshold" type="number" step="0.01" min="0" max="1" value="{{ defaults.exit_threshold }}">
+          </label>
+
+          <label>
+            <span>Order Size</span>
+            <input name="order_size" type="number" step="1" min="1" value="{{ defaults.order_size }}">
+          </label>
+
+          <label>
+            <span>Commission (bps)</span>
+            <input name="commission_bps" type="number" step="0.1" min="0" value="{{ defaults.commission_bps }}">
+          </label>
+
+          <label>
+            <span>Slippage (bps)</span>
+            <input name="slippage_bps" type="number" step="0.1" min="0" value="{{ defaults.slippage_bps }}">
+          </label>
+
+          <div class="actions">
+            <button id="run-button" type="submit">Run Backtest</button>
+            <p id="status-line" class="status-line">Ready to launch.</p>
+          </div>
+        </form>
+      </section>
+
+      <section class="results-column">
+        <div class="results-card">
+          <div class="section-heading">
+            <p class="section-kicker">Run Archive</p>
+            <h2>Recent Backtests</h2>
+          </div>
+          <div id="history-list" class="history-list">
+            {% if history %}
+              {% for run in history %}
+                <button class="history-item" type="button" data-run-id="{{ run.run_id }}">
+                  <span class="history-title">{{ run.run_id }}</span>
+                  <span class="history-subtitle">{{ run.summary.symbols | join(', ') }} | {{ "%.2f"|format(run.summary.total_return_pct) }}%</span>
+                </button>
+              {% endfor %}
+            {% else %}
+              <div class="history-empty">No archived runs yet.</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="results-card">
+          <div class="section-heading">
+            <p class="section-kicker">Summary</p>
+            <h2>Portfolio Snapshot</h2>
+          </div>
+          <div id="summary-grid" class="metric-grid"></div>
+        </div>
+
+        <div class="results-card">
+          <div class="section-heading">
+            <p class="section-kicker">Run Config</p>
+            <h2>Replay Recipe</h2>
+          </div>
+          <div id="config-preview" class="config-preview">
+            <div class="history-empty">Run or load a backtest to inspect its saved configuration.</div>
+          </div>
+        </div>
+
+        <div class="results-card chart-card">
+          <div class="chart-header">
+            <div>
+              <p class="section-kicker">Equity Curve</p>
+              <h2>Capital Path</h2>
+            </div>
+            <div id="run-meta" class="run-meta"></div>
+          </div>
+          <div id="equity-chart" class="chart-surface">
+            <div class="chart-empty">Run a backtest to render the equity curve.</div>
+          </div>
+        </div>
+
+        <div class="results-card">
+          <div class="section-heading">
+            <p class="section-kicker">Trade Tape</p>
+            <h2>Executed Trades</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Symbol</th>
+                  <th>Side</th>
+                  <th>Qty</th>
+                  <th>Price</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody id="trade-table-body">
+                <tr class="table-empty">
+                  <td colspan="6">No run yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    window.DEFAULT_FORM_STATE = {{ defaults | tojson }};
+  </script>
+  <script src="{{ url_for('static', path='/app.js') }}"></script>
+</body>
+</html>
