@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quant Replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f0;color:#182925;font:16px Arial,sans-serif;--t:#d4e4ff;--a:#254eae;--ink:#182925;--line:#d6ddd7}main{max-width:1250px;margin:auto;padding:24px 5%}header,.flex,nav,footer,.stats,.label{display:flex;gap:12px;align-items:center;justify-content:space-between}header{border-bottom:1px solid var(--line);padding-bottom:20px}header strong{display:flex;gap:12px;align-items:center;font-size:21px;letter-spacing:-.6px}header i{background:var(--a);width:26px;height:26px;border-radius:100% 100% 100% 4px;box-shadow:inset -8px -6px 0 #fff4}a{color:inherit;text-decoration:none;font-size:14px}h1{font-size:clamp(31px,4.4vw,52px);letter-spacing:-.055em;font-weight:500;margin:22px 0 8px}h2,p{margin:0}h2{font-size:19px;font-weight:600;letter-spacing:-.5px}p,.hint,footer{color:#51615d;line-height:1.5}nav{margin:24px 0 18px;justify-content:flex-start;flex-wrap:wrap;gap:7px}button,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:24px;padding:10px 19px;background:#fff;cursor:pointer}button.active{background:var(--ink);border-color:var(--ink);color:white}button:hover{border-color:var(--a)}.label,small,nav>span{font:600 12px monospace;color:#5b6863;letter-spacing:1px;text-transform:uppercase}nav>span{margin-right:10px}section{background:#fff;border:1px solid var(--line);padding:26px;border-radius:18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:20px}.stats>div{border:1px solid var(--line);background:white;padding:18px 21px;border-radius:15px}.stats>div:first-child{background:var(--t);border-color:transparent}.stats strong{display:block;font-size:32px;letter-spacing:-1.3px;margin-top:10px;font-weight:500}.sub{margin:20px 0}.pill{font:600 12px monospace;padding:7px 12px;background:var(--t);color:var(--ink);border-radius:5px}.bar{display:grid;grid-template-columns:175px 1fr 62px;gap:18px;align-items:center;margin:21px 0;font-size:15px}.bar b{text-align:right;font:600 16px monospace}.track{height:20px;background:#f1f4f2;border-radius:5px}.track i{display:block;height:100%;background:var(--a);border-radius:5px}.bar+.bar i{opacity:.68}.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:15px 0}.cell{display:grid;place-items:center;border-radius:6px;font:17px monospace;min-height:52px}.cell.title{font-size:14px;color:#586b63}.cell.mark{outline:3px solid #142623;outline-offset:-3px}footer{font-size:13px;padding:20px 0 0}.answer{font:30px/1.36 Georgia,serif;max-width:740px;margin:22px 0 24px}.form{display:flex;gap:10px;margin:24px 0 0}.form input{flex:1;min-width:0;cursor:text}.form button{background:var(--a);color:white}.list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.list button{text-align:left;display:grid;gap:12px;border-radius:12px;padding:20px;font-weight:bold}.list button.chosen{background:var(--t);border-color:var(--a)}svg{width:100%;display:block;margin:24px 0 6px}.hint{font-size:14px}.detail{margin-top:12px}
+@media(max-width:680px){main{padding:16px}header strong{font-size:18px}section{padding:15px}.bar{grid-template-columns:108px 1fr 42px;gap:8px;font-size:12px}.bar b{font-size:12px}.track{height:15px}.stats{gap:5px}.stats>div{padding:10px 7px}.stats strong{font-size:19px}small,.label,nav>span,.pill{font-size:10px}.flex{flex-wrap:wrap}nav{gap:6px}button,input{padding:9px 12px;font-size:14px}.cell,.cell.title{font-size:11px;min-height:40px}.board{gap:3px}.list{grid-template-columns:1fr}.answer{font-size:23px}.list button{padding:12px}footer{flex-wrap:wrap}}
+</style></head><body><main>
+<header><strong><i></i>Quant Replay</strong><a href="https://github.com/amoshu121/quant-replay">Source code ↗</a></header>
+<h1>Does sentiment change the trades?</h1><p>Compare five saved backtests with the same generated prices, headlines and transaction costs.</p>
+<nav id="tabs"><span>Sentiment weight</span></nav>
+<div class="stats" id="stats"></div>
+<section><div class="flex"><h2>Change in portfolio value</h2><span class="pill" id="weight"></span></div><div id="chart"></div><div class="flex"><small>Day 1</small><span class="hint">● Simulated trades</span><small>Day 100</small></div></section>
+<footer><span>Rule-based sentiment · Synthetic market · 100 daily observations</span><a href="https://github.com/amoshu121/quant-replay/blob/main/core/backtest.py">Inspect the implementation ↗</a></footer>
+</main><script>
+const $=id=>document.getElementById(id);
+function controls(keys,chosen,render){
+ const buttons=keys.map((k,i)=>{
+    let b=document.createElement('button'); b.textContent=k;
+    b.onclick=()=>{buttons.forEach((v,n)=>{v.classList.toggle('active',i===n);v.setAttribute('aria-pressed',String(i===n))});render(i)};
+    $('tabs').append(b);return b
+ });buttons[chosen].click()
+}
+function stats(values){$('stats').innerHTML=values.map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')}
+fetch('runs.json').then(r=>r.json()).then(rows=>controls(rows.map(r=>r.weight*100+'%'),2,i=>{
+ const r=rows[i],s=r.summary,v=r.equity.map(d=>d.equity-100000),money=n=>(n<0?'−':'')+'$'+Math.abs(n).toFixed(2);
+ $('weight').textContent=Math.round(100*(1-r.weight))+'% technical';
+ stats([['Net change',money(s.final_equity-100000)],['Trades',s.trade_count],['Max drawdown',s.max_drawdown_pct.toFixed(3)+'%']]);
+ const x=i=>84+i*9.05,y=n=>238-n*3.48;
+ let svg='<svg viewBox="0 0 1000 330" role="img" aria-label="Net equity changes by day">';
+ for(let k=-20;k<=60;k+=10){svg+='<path stroke="'+(k===0?'#69818b':'#dce4ee')+'" d="M84 '+y(k)+'h896"/><text x="3" y="'+(y(k)+5)+'" font-family="monospace" font-size="15" fill="#607488">'+(k>0?'+':'')+k+' USD</text>'}
+ svg+='<polyline points="'+v.map((n,j)=>x(j)+','+y(n)).join(' ')+'" fill="none" stroke="#254eae" stroke-width="4" stroke-linejoin="round"/>';
+ for(const trade of r.trades){const j=r.equity.findIndex(d=>d.timestamp===trade.timestamp);if(j>=0)svg+='<circle cx="'+x(j)+'" cy="'+y(v[j])+'" r="7" fill="#e3743b" stroke="white" stroke-width="2"><title>'+trade.direction+' · '+trade.timestamp.slice(0,10)+'</title></circle>'}
+ $('chart').innerHTML=svg+'</svg>'
+}))
+</script></body></html>

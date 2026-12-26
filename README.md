@@ -1,10 +1,21 @@
 # Quant Replay
 
-How do trading decisions change when a strategy considers news as well as price? Quant Replay is a Python backtester that puts both on the same timeline. Adjust the weight of each signal, replay events and inspect the resulting trades and equity curve.
+Replay headlines and prices in timestamp order. Adjust how much a trading strategy relies on sentiment and inspect every simulated fill.
 
-![Synthetic run showing six simulated trades on the price series and the corresponding change in portfolio value](docs/replay.svg)
+**[▶ Compare five runs](https://amoshu121.github.io/quant-replay/)**　 · 　[Quick start](#run-it-locally)　 · 　[Strategy](core/strategy.py)　 · 　[Dashboard](research_web/app.py)
 
-The chart shows the **offline example** below. It uses generated prices and news, a rule-based sentiment scorer and simulated fills. The ticker is a label for synthetic data.
+[![Portfolio value and six simulated fills with sentiment weighted at 45 percent](docs/preview.png)](https://amoshu121.github.io/quant-replay/)
+
+*Five saved runs use the same 100 synthetic daily prices, generated news, rule-based scorer and transaction costs. The ticker labels fictional data.*
+
+### What changed?
+
+| Sentiment weight | 0% | 25% | 45% | 75% | 100% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Technical weight | 100% | 75% | 55% | 25% | 0% |
+| Simulated fills | 4 | 4 | **6** | 0 | 2 |
+
+Switch from 45% to 75% in the demo. The equity curve flattens because the strategy places no trades. At 100%, two fills reappear. The [strategy thresholds](core/strategy.py) explain why the number of trades can change in either direction.
 
 ## Run it locally
 
@@ -14,6 +25,8 @@ With Python 3.13, start in a fresh virtual environment at the repository root. T
 python -m pip install -r requirements.txt
 python main.py --provider rule_based --market-source synthetic --news-source synthetic --bus memory
 ```
+
+To regenerate the [five demo runs](docs/runs.json), run `python export_demo.py` from the repository root. This writes the public comparison to `docs/runs.json` and each run to its own directory under `artifacts/`.
 
 Open `artifacts/trades.csv` to inspect the orders and fees, or plot `artifacts/equity_curve.csv`. To compare runs in the browser, start the local dashboard and open [localhost:8000](http://127.0.0.1:8000).
 
@@ -31,41 +44,44 @@ Keep the dashboard local. New run snapshots omit the Alpha Vantage key and strip
 2. The [strategy](core/strategy.py) combines technical indicators with sentiment from the rule-based scorer or an optional language model.
 3. The [simulated broker](core/broker.py) applies costs. The [portfolio](core/portfolio.py) records trades and tracks equity and drawdown.
 
-## Optional integrations
+<details>
+<summary><b>Optional integrations, API keys and configuration</b></summary>
 
-If you plan to test Redis or RabbitMQ locally, start the container stack:
+### Optional integrations
+
+If you plan to test Redis or RabbitMQ locally, start the container stack.
 
 ```bash
 docker compose -f infra/docker-compose.yml up -d
 ```
 
-Run with live news:
+Run with live news.
 
 ```bash
 python main.py --provider rule_based --market-source synthetic --news-source live --bus memory
 ```
 
-Run with Yahoo Finance historical market data:
+Run with Yahoo Finance historical market data.
 
 ```bash
 python main.py --provider openai --market-source yfinance --news-source live --symbols AAPL NVDA
 ```
 
-## API Keys
+### API Keys
 
-OpenAI:
+For OpenAI
 
 ```bash
 export OPENAI_API_KEY=your_key_here
 ```
 
-Gemini:
+For Gemini
 
 ```bash
 export GEMINI_API_KEY=your_key_here
 ```
 
-Alpha Vantage:
+For Alpha Vantage
 
 ```bash
 export ALPHA_VANTAGE_API_KEY=your_key_here
@@ -73,41 +89,41 @@ export ALPHA_VANTAGE_API_KEY=your_key_here
 
 For Alpha Vantage, add `alpha_vantage` to the live news providers and use the environment variable above.
 
-## Event Bus
+### Event Bus
 
-The default backend is the in-memory queue:
+The default backend is the in-memory queue.
 
 ```bash
 python main.py --bus memory
 ```
 
-Use Redis:
+Use Redis.
 
 ```bash
 python main.py --bus redis
 ```
 
-Use RabbitMQ:
+Use RabbitMQ.
 
 ```bash
 python main.py --bus rabbitmq
 ```
 
-Backend notes:
+Backend notes
 
 - `memory` is best for local development and simple backtests.
 - `redis` is useful when you need ack and consumer group semantics.
 - `rabbitmq` is useful for durable-queue execution flows.
 - Start the corresponding local service before using `redis` or `rabbitmq`.
 
-Remote bus parameters can be passed directly from the CLI:
+Remote bus parameters can be passed directly from the CLI.
 
 ```bash
 python main.py --bus redis --redis-url redis://localhost:6379/0 --redis-stream llm_quant_events
 python main.py --bus rabbitmq --rabbitmq-url amqp://guest:guest@localhost/ --rabbitmq-queue llm_quant_events
 ```
 
-Smoke tests:
+Smoke tests
 
 ```bash
 python scripts/smoke_event_bus.py --backend memory
@@ -115,9 +131,9 @@ python scripts/smoke_event_bus.py --backend redis
 python scripts/smoke_event_bus.py --backend rabbitmq
 ```
 
-## Configuration
+### Configuration
 
-See [sample_config.json](sample_config.json) for a full example. Important fields include:
+See [sample_config.json](sample_config.json) for a full example. Important fields include
 
 - `market.source`: `synthetic` / `csv` / `yfinance`
 - `news.source`: `synthetic` / `csv` / `live` / `none`
@@ -128,9 +144,9 @@ See [sample_config.json](sample_config.json) for a full example. Important field
 - `strategy.entry_threshold` / `strategy.exit_threshold`
 - `broker.commission_bps` / `broker.slippage_bps`
 
-## Research Web UI
+### Research Web UI
 
-The local web UI supports:
+The local web UI supports
 
 - configuring symbols, LLM provider, market source, and news source
 - selecting `memory`, `redis`, or `rabbitmq` as the event bus
@@ -143,25 +159,27 @@ The local web UI supports:
 - viewing the equity curve
 - viewing the trade table
 
-Entry point:
+Entry point
 
 - [research_web/app.py](research_web/app.py)
 
-## Live News Module
+### Live News Module
 
-Entry points and integration notes:
+Entry points and integration notes
 
 - [news_ingestion/__init__.py](news_ingestion/__init__.py)
 - [news_ingestion/INTEGRATION.md](news_ingestion/INTEGRATION.md)
 - [news_ingestion/demo.py](news_ingestion/demo.py)
 
-## Event Bus Module
+### Event Bus Module
 
-Entry points and integration notes:
+Entry points and integration notes
 
 - [event_bus/__init__.py](event_bus/__init__.py)
 - [event_bus/INTEGRATION.md](event_bus/INTEGRATION.md)
 - [event_bus/demo.py](event_bus/demo.py)
+
+</details>
 
 ## Tests
 
