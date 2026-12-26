@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from core.snapshots import public_config
+
 import logging
 
 from .broker import SimulatedBroker
@@ -51,7 +53,7 @@ async def run_backtest(config: BacktestConfig) -> dict[str, object]:
         summary,
         equity_curve,
         trades,
-        config_snapshot=config.model_dump(mode="json"),
+        config_snapshot=public_config(config.model_dump(mode="json")),
         run_metadata={
             "market_rows": int(market_data.height),
             "news_count": int(news_data.height),

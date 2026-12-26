@@ -23,7 +23,7 @@ python -m research_web.app
 
 **Try an experiment.** Run the dashboard with its defaults. Then set the technical weight to 1 and the sentiment weight to 0. Keep the same symbols and costs. Compare the trade timestamps in the two runs to see where the signals disagreed.
 
-Keep the dashboard local. Run snapshots include configuration values. Use environment variables for API keys and keep `artifacts/` private.
+Keep the dashboard local. New run snapshots omit the Alpha Vantage key and strip credentials from broker URLs. Existing files on disk are unchanged. Use environment variables for API keys and keep `artifacts/` private.
 
 ## How a replay works
 

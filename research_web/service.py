@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from core.snapshots import public_config
+
 from datetime import datetime
 import json
 from pathlib import Path
@@ -72,7 +74,9 @@ def build_config(payload: RunBacktestRequest) -> BacktestConfig:
     if payload.news_source == "live" and not config.news.ingestion.providers:
         raise ValueError("news_source=live requires at least one news provider")
 
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    if any(not symbol.replace(".", "").replace("-", "").replace("^", "").isalnum() for symbol in config.market.symbols):
+        raise ValueError("Invalid ticker symbol")
     joined_symbols = "-".join(config.market.symbols[:3]).lower()
     config.output_dir = str(WEB_RUNS_DIR / f"{timestamp}_{joined_symbols}")
     return config
@@ -84,7 +88,7 @@ async def run_backtest_for_web(payload: RunBacktestRequest) -> dict[str, Any]:
 
     return {
         "summary": results["summary"].model_dump(mode="json"),
-        "config": config.model_dump(mode="json"),
+        "config": public_config(config.model_dump(mode="json")),
         "equity_curve": _serialize_rows(results["equity_curve"].to_dicts()),
         "trades": _serialize_rows(results["trades"].to_dicts()),
         "news_count": int(results["news_data"].height),
@@ -132,11 +136,11 @@ def list_run_history(limit: int = 12) -> list[dict[str, Any]]:
 
 def load_run_detail(run_id: str) -> dict[str, Any]:
     safe_run_id = run_id.replace("/", "").replace("\\", "").strip()
-    if not safe_run_id:
+    if safe_run_id in {"", ".", ".."} or safe_run_id != run_id or ":" in run_id:
         raise ValueError("run_id is required")
 
     run_dir = WEB_RUNS_DIR / safe_run_id
-    if not run_dir.exists() or not run_dir.is_dir():
+    if run_dir.resolve().parent != WEB_RUNS_DIR.resolve() or not run_dir.is_dir():
         raise FileNotFoundError(f"Unknown run_id: {run_id}")
 
     summary = _read_json(run_dir / "summary.json")
@@ -149,7 +153,7 @@ def load_run_detail(run_id: str) -> dict[str, Any]:
         "run_id": safe_run_id,
         "output_dir": str(run_dir),
         "summary": summary,
-        "config": config_snapshot,
+        "config": public_config(config_snapshot),
         "equity_curve": equity_curve,
         "trades": trades,
         "market_rows": int(run_meta.get("market_rows", len(equity_curve))),
